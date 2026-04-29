@@ -1,0 +1,11 @@
+node_modules
+dist
+coverage
+.env
+.DS_Store
+*.log
+*.tsbuildinfo
+npm-debug.log*
+vitest.config.d.ts
+vitest.config.js
+vitest.config.js.map
