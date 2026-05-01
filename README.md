@@ -28,7 +28,7 @@ npm run demo
 После запуска открой:
 
 ```text
-http://localhost:3001/docs
+http://localhost:3000/docs
 ```
 
 В Swagger:
@@ -78,7 +78,7 @@ Copy-Item .env.example .env
 ## Запуск с Flowise
 
 ```env
-PORT=3001
+PORT=3000
 FLOWISE_BASE_URL=http://localhost:3000
 FLOWISE_CHATFLOW_ID=your-chatflow-id
 FLOWISE_API_KEY=
@@ -94,7 +94,7 @@ FLOWISE_MOCK=false
 ## Пример запроса
 
 ```bash
-curl -N -X POST http://localhost:3001/api/generate-seo \
+curl -N -X POST http://localhost:3000/api/generate-seo \
   -H "Content-Type: application/json" \
   -d '{
     "product_name": "Кроссовки Nike Air Max",

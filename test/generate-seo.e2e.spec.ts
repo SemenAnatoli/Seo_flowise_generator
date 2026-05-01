@@ -1,7 +1,7 @@
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { AddressInfo } from 'net';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 const originalEnv = { ...process.env };
 
@@ -9,7 +9,7 @@ describe('POST /api/generate-seo', () => {
   let app: INestApplication;
   let baseUrl: string;
 
-  beforeEach(async () => {
+  beforeAll(async () => {
     process.env.FLOWISE_MOCK = 'true';
     process.env.FLOWISE_STREAMING = 'false';
     delete process.env.FLOWISE_CHATFLOW_ID;
@@ -27,10 +27,10 @@ describe('POST /api/generate-seo', () => {
     await app.listen(0);
     const address = app.getHttpServer().address() as AddressInfo;
     baseUrl = `http://127.0.0.1:${address.port}`;
-  });
+  }, 30000);
 
-  afterEach(async () => {
-    await app.close();
+  afterAll(async () => {
+    await app?.close();
     restoreEnv();
   });
 
@@ -88,6 +88,20 @@ describe('POST /api/generate-seo', () => {
 
     expect(response.status).toBe(400);
     expect(response.headers.get('content-type')).toContain('application/json');
+  });
+
+  it('serves clickable demo page and health check', async () => {
+    const page = await fetch(`${baseUrl}/`);
+    const html = await page.text();
+    const health = await fetch(`${baseUrl}/health`);
+
+    expect(page.status).toBe(200);
+    expect(page.headers.get('content-type')).toContain('text/html');
+    expect(html).toContain('SEO Description Generator');
+    expect(html).toContain('/api/generate-seo');
+    expect(html).toContain('/docs');
+    expect(health.status).toBe(200);
+    expect(await health.json()).toEqual({ status: 'ok' });
   });
 });
 

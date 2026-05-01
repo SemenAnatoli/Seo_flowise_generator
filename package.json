@@ -4,6 +4,9 @@
   "description": "NestJS API for generating SEO product descriptions through Flowise.",
   "private": true,
   "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "demo": "node scripts/demo.js",
     "start": "node dist/main.js",

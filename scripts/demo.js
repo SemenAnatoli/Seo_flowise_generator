@@ -15,7 +15,7 @@ async function main() {
   ensureDependencies();
   run('npm run build');
 
-  const port = await findFreePort(3001);
+  const port = await findFreePort(3000);
   const child = spawn(process.execPath, ['dist/main.js'], {
     cwd: rootDir,
     env: {

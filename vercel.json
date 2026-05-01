@@ -1,0 +1,6 @@
+{
+  "env": {
+    "FLOWISE_MOCK": "true",
+    "FLOWISE_STREAMING": "false"
+  }
+}

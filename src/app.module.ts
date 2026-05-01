@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { validateEnv } from './config/env.validation';
+import { DemoController } from './demo/demo.controller';
 import { SeoModule } from './seo/seo.module';
 
 @Module({
@@ -11,5 +12,6 @@ import { SeoModule } from './seo/seo.module';
     }),
     SeoModule,
   ],
+  controllers: [DemoController],
 })
 export class AppModule {}
